@@ -1,0 +1,22 @@
+.capacity-opportunity-detail{border-top:1px solid var(--line);padding-top:20px}.capacity-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.capacity-values small{display:block;color:var(--muted);font-size:13px}.capacity-values b{display:block;margin-top:6px;font-size:22px;font-variant-numeric:tabular-nums}.capacity-history{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.capacity-history svg{display:block;width:100%;max-height:260px;margin:12px 0}.capacity-history svg text{fill:var(--muted);font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}.capacity-months{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:14px 0}.capacity-months span{white-space:nowrap}/* Compact portfolio list. No charts are rendered until a row is expanded. */
+.capacity-opportunity-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px;font-size:14px}
+.capacity-opportunity-summary{display:inline-flex;align-items:center;gap:8px;color:var(--wine)}
+.capacity-opportunity-summary>.icon{width:17px;height:17px}
+.capacity-opportunity-count{min-width:25px;padding:2px 7px;border-radius:6px;background:var(--wine-soft);font-size:13px;font-weight:650;text-align:center}
+.capacity-opportunity-toolbar label{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.capacity-opportunity-toolbar select{width:auto;min-height:36px;font-size:14px;padding:6px 30px 6px 10px}
+.capacity-list-heading{padding:9px 20px;background:var(--wine-soft);color:var(--wine);font-size:13px;font-weight:650;border-top:1px solid var(--line)}
+.capacity-change-mark{display:inline-flex;align-items:center;margin:5px 6px 0 0;padding:2px 6px;border-radius:5px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:550;white-space:nowrap;vertical-align:middle}
+.capacity-change-mark.is-opportunity{background:var(--green-bg);color:var(--green)}
+.capacity-history-toggle{white-space:nowrap;font-size:13px!important;min-height:34px!important}
+.capacity-inline-history{padding:18px 22px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface,#fff)}
+.capacity-inline-history>.capacity-opportunity-detail{border-top:0;padding-top:0}
+body.theme-dark .capacity-list-heading{background:#453034;color:#f1d2d6}
+body.theme-dark .capacity-change-mark.is-opportunity{background:#17392e;color:#8fdfbd}
+body.theme-dark .capacity-inline-history{background:#2a2f36}
+@media(max-width:650px){.capacity-opportunity-toolbar{align-items:flex-start}.capacity-opportunity-toolbar select{max-width:215px}.capacity-inline-history{padding:16px 13px}.capacity-list-heading{padding:9px 13px}}
+#app-view .portfolio-row{padding:12px 16px;gap:8px;min-height:0}
+#app-view .capacity-change-mark{margin:0 7px 0 0;gap:4px}
+.capacity-change-mark>.icon{width:12px;height:12px}
+
+@media(max-width:650px){.capacity-values{grid-template-columns:1fr;gap:12px}.capacity-values>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.capacity-values b{font-size:19px;margin:0}.capacity-history svg{min-height:150px}}
