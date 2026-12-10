@@ -20,3 +20,5 @@ body.theme-dark .capacity-inline-history{background:#2a2f36}
 .capacity-change-mark>.icon{width:12px;height:12px}
 
 @media(max-width:650px){.capacity-values{grid-template-columns:1fr;gap:12px}.capacity-values>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.capacity-values b{font-size:19px;margin:0}.capacity-history svg{min-height:150px}}
+
+.portfolio-row.capacity-opportunity-reviewed { outline: 2px solid #27934c; outline-offset: -2px; }

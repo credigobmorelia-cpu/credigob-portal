@@ -20,12 +20,14 @@ const CapacityHistory=(()=>{
   if(review&&(!at||Date.parse(review.at)>Date.parse(at)))rows.push({id:'baseline-review:'+review.at,at:review.at,value:c.capacity,source:'legacy'});
   return rows;
  }
- function comparison(c,now=new Date().toISOString()){
+ function comparison(c,now=new Date().toISOString(),settings={}){
   const h=observations(c,now),current=h.at(-1)||null,previous=h.at(-2)||null,change=current&&previous?current.value-previous.value:null;
   const attended=!!(current&&c?.capacityAttention?.eventId===current.id&&c.capacityAttention.status==='attended');
-  return {current,previous,change,attended,opportunity:change!==null&&change>0&&!attended};
+  const minimumIncrease=settings.portfolioRules?.capacityIncreaseMin??150;
+  const qualifies=change!==null&&change>0&&Math.round(current.value*100)-Math.round(previous.value*100)>=Math.round(minimumIncrease*100);
+  return {current,previous,change,attended,minimumIncrease,qualifies,opportunity:qualifies&&!attended};
  }
- function prepareClient(old,proposed,{stamp=new Date().toISOString(),actor='',month=businessDate(stamp).slice(0,7)}={}){
+ function prepareClient(old,proposed,{stamp=new Date().toISOString(),actor='',month=businessDate(stamp).slice(0,7),settings={}}={}){
   const c=copy(proposed),rows=observations(old,stamp);
   if(c.capacityHistory!==undefined&&!same(c.capacityHistory,old?.capacityHistory))throw Error('El histórico de capacidad lo administra el servidor.');
   const requestedAttention=!same(c.capacityAttention,old?.capacityAttention);
@@ -39,7 +41,7 @@ const CapacityHistory=(()=>{
   }
   if(rows.length)c.capacityHistory=rows;else delete c.capacityHistory;
   if(confirmed)delete c.capacityAttention;else if(old?.capacityAttention)c.capacityAttention=copy(old.capacityAttention);else delete c.capacityAttention;
-  if(requestedAttention&&proposed.capacityAttention){const desired=proposed.capacityAttention,current=comparison(c,stamp);if(current.change===null||current.change<=0||desired.eventId!==current.current?.id||!['pending','attended'].includes(desired.status))throw Error('La oportunidad cambió. Actualiza el expediente y revisa su capacidad.');c.capacityAttention={eventId:desired.eventId,status:desired.status,at:date(stamp),by:actor};}
+  if(requestedAttention&&proposed.capacityAttention){const desired=proposed.capacityAttention,current=comparison(c,stamp,settings);if(!current.qualifies||desired.eventId!==current.current?.id||!['pending','attended'].includes(desired.status))throw Error('La oportunidad cambió. Actualiza el expediente y revisa su capacidad.');c.capacityAttention={eventId:desired.eventId,status:desired.status,at:date(stamp),by:actor};}
   if(requestedAttention&&!proposed.capacityAttention&&old?.capacityAttention&&!confirmed)throw Error('Usa el seguimiento de la oportunidad para cambiar su estado.');
   return validate(c);
  }
